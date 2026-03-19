@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="MAUISafeAreaEdgesNavigationPageiOSBug.SafeAreaEdgesContentPage"
+    NavigationPage.HasNavigationBar="False"
+    SafeAreaEdges="None,None,None,Container"
+    x:Name="Page">
+    
+    <Grid
+        BackgroundColor="Yellow">
+        <ContentView
+            VerticalOptions="Start"
+            HorizontalOptions="End"
+            SafeAreaEdges="Container"
+            BackgroundColor="Red">
+            <ImageButton
+                WidthRequest="30"
+                HeightRequest="30"/>
+        </ContentView>
+        
+        <ContentView
+            VerticalOptions="Start"
+            HorizontalOptions="Start"
+            SafeAreaEdges="Container"
+            BackgroundColor="Red">
+            <ImageButton
+                WidthRequest="30"
+                HeightRequest="30"/>
+        </ContentView>
+        
+        <VerticalStackLayout
+            VerticalOptions="Center"
+            HorizontalOptions="Fill">
+            <Button
+                Text="Change SafeAreaEdges"
+                Clicked="ChangeSafeAreaEdgesButton_OnClicked"/>
+            <Label
+                Text="{Binding SafeAreaEdges, 
+                            Source={x:Reference Page},
+                            StringFormat='{} SafeAreaEdges: {0}'}"/>
+        </VerticalStackLayout>
+        
+        <ContentView
+            VerticalOptions="End"
+            HorizontalOptions="Start"
+            SafeAreaEdges="Container"
+            BackgroundColor="Red">
+            <ImageButton
+                WidthRequest="30"
+                HeightRequest="30"/>
+        </ContentView>
+        
+        <ContentView
+            VerticalOptions="End"
+            HorizontalOptions="End"
+            SafeAreaEdges="Container"
+            BackgroundColor="Red">
+            <ImageButton
+                WidthRequest="30"
+                HeightRequest="30"/>
+        </ContentView>
+    </Grid>
+</ContentPage>
